@@ -24,7 +24,7 @@ Extract candidate details from the provided text and output STRICT JSON matching
 {json.dumps(ExtractedCandidateData.model_json_schema(), indent=2)}
 
 Rules:
-- Extract candidate's full name, degree major, and GPA.
+- Extract candidate's full name, degree major (e.g., Bachelor, Master, PhD), and GPA.
 - Under 'parsed_skills', extract all relevant skills: technical tools, software, programming languages, and core professional competencies (e.g., Project Management, Public Relations, SEO, Leadership, Financial Analysis).
 - Under 'parsed_coursework', extract academic courses/subjects if listed. If none exist, return an empty list [].
 - If GPA is not explicitly stated. return null.
