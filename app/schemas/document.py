@@ -22,3 +22,10 @@ class DocumentUploadResponse(BaseModel):
 
   class Config:
     from_attributes: True
+
+# Schema return to the client after database update
+class DocumentUpdateRequest(BaseModel):
+  major: Optional[str] = None
+  gpa: Optional[float] = None
+  parsed_skills: Optional[list[str]] = None
+  parsed_coursework: Optional[list[str]] = None
