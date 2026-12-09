@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import Column, String, Text, Numeric, Integer, DateTime, ForeignKey
+from sqlalchemy import Column, String, Text, Numeric, Integer, DateTime, ForeignKey, Boolean
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from app.core.database import Base
@@ -12,6 +12,7 @@ class User(Base):
   id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
   email = Column(String(255), unique=True, nullable=False)
   full_name = Column(String(255), nullable=False)
+  role = Column(String(50), default='student', nullable=False)
   created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
   # Relationship
@@ -48,8 +49,9 @@ class JobRole(Base):
   industry = Column(String(100), nullable=False)
   company_type = Column(String(100), nullable=True)
   required_skills = Column(JSONB, nullable=False)
-  learning_skills = Column(JSONB, default=list)
+  learning_links = Column(JSONB, default=list)
   full_description = Column(Text, nullable=True)
+  is_active = Column(Boolean, default=True, nullable=False)
   created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
   # Relationship
