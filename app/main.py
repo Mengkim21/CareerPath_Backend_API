@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.documents import router as documents_router
+from app.api.v1.jobs import router as jobs_router
 
 app = FastAPI(
   title="CareerPath API",
@@ -19,6 +20,7 @@ app.add_middleware(
 
 # Register API Routers
 app.include_router(documents_router, prefix="/api/v1")
+app.include_router(jobs_router, prefix="/api/v1")
 
 @app.get("/", tags=["Health Check"])
 def health_check():
