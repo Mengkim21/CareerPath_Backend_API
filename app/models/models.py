@@ -13,6 +13,7 @@ class User(Base):
   email = Column(String(255), unique=True, nullable=False)
   full_name = Column(String(255), nullable=False)
   role = Column(String(50), default='student', nullable=False)
+  password_hash = Column(String(255), nullable=True)
   created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
   # Relationship
