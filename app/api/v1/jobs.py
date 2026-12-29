@@ -55,7 +55,7 @@ def delete_job(
     if not job:
         raise HTTPException(
             status_code=404, 
-            etail="Job not found."
+            detail="Job not found."
         )
     
     job.is_active = False
